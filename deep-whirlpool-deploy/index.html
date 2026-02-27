@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>转正流程模拟器 V4.0 - 实景三维组</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="has-sidebar">
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-left">
+            <span class="system-title">实景三维组流程管理模拟器</span>
+        </div>
+        <div class="header-right">
+            <div class="role-indicator">
+                当前身份：<strong id="role-display-name">BP</strong>
+            </div>
+            <button id="switch-role-btn" class="btn btn-secondary btn-sm">切换至销售 (Celine)</button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-menu">
+                <ul id="main-nav" class="nav-links">
+                    <!-- Nav items populated by JS -->
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                V6.1 专业版
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area" id="main-content">
+            <!-- Content will be rendered here dynamically -->
+            <div id="view-container" class="view-container">
+                <div class="loading-state">系统初始化中...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals (Initially Hidden) -->
+    <div id="eval-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-role-title">评分</h3>
+            <div class="perf-preview-box hidden" id="modal-perf-preview"></div>
+            <form id="eval-form">
+                <div class="form-group">
+                    <label>评审结论：</label>
+                    <div class="radio-group" style="display:flex; gap:20px; margin-top:8px">
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer"><input type="radio"
+                                name="result" value="pass" checked> <span class="chip success-chip"
+                                style="padding:2px 10px; font-size:0.75rem">通过</span></label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer"><input type="radio"
+                                name="result" value="fail"> <span class="chip error-chip"
+                                style="padding:2px 10px; font-size:0.75rem">不通过</span></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>评审意见 (不少于15字)：</label>
+                    <textarea id="eval-comment" required minlength="15" placeholder="请输入至少15字的评审意见..."
+                        style="width:100%; min-height:100px; padding:10px; margin-top:8px; border:1px solid var(--border-color); border-radius:6px;"></textarea>
+                    <input type="hidden" id="eval-score" value="pass">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="close-modal" class="btn btn-text">取消</button>
+                    <button type="submit" class="btn btn-primary">确认提交</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div id="doc-viewer" class="modal">
+        <div class="modal-content viewer-content">
+            <div class="viewer-header">
+                <div id="viewer-filename">佐证材料.pdf</div>
+                <button class="close-viewer"
+                    onclick="document.getElementById('doc-viewer').classList.remove('active')">&times;</button>
+            </div>
+            <div class="viewer-body">
+                <div class="mock-doc-render">
+                    <div class="mock-doc-top">
+                        <div class="mock-line" style="width: 50%"></div>
+                        <div class="mock-line" style="width: 30%"></div>
+                    </div>
+                    <div class="mock-doc-main">
+                        <div class="mock-line"></div>
+                        <div class="mock-line"></div>
+                        <div class="mock-img-box">模拟文档预览内容</div>
+                        <div class="mock-line" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="viewer-footer">
+                <span style="font-size:0.8rem; color:var(--text-muted)">验证 Hash: <code
+                        id="doc-hash">8B2C...X9</code></span>
+                <div style="flex:1"></div>
+                <button class="btn btn-primary"
+                    onclick="document.getElementById('doc-viewer').classList.remove('active')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-center" class="notification-center"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
